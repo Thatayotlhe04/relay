@@ -1,0 +1,11 @@
+export type Product={id:string;name:string;description:string;category:string;image:string;status:string};
+export type Variant={id:string;product_id:string;sku:string;name:string;price:number;stock:number;reserved:number};
+export type Conversation={id:string;customer_id:string;customer_name:string;channel:Channel;human_owned:boolean;automation:string;status:string;updated_at:string};
+export type Channel='whatsapp'|'instagram'|'apple'|'messenger';
+export type Message={id:string;conversation_id:string;content:string;direction:string;kind:string;created_at:string;metadata:{products?:{id:string;name:string;price:number;image:string}[];url?:string;checkoutId?:string}};
+export type Item={variantId:string;name:string;variant:string;quantity:number;price:number;image:string};
+export type Quote={id:string;cart_id:string;state:string;total:number;expires_at:string;snapshot:{items:Item[];shipping:number;subtotal:number;total:number;returns:string;merchant:string;merchantAddress:string;contact:string;delivery:string;postcode:string}};
+export type Order={id:string;reference:string;total:number;refunded:number;payment_state:string;fulfilment_state:string;created_at:string;snapshot:Quote['snapshot']};
+export type Workspace={actor:{csrf:string;email:string;role:string};tenant:{id:string;name:string;settings:{demo:boolean;onboarding:string;address:string;email:string;shipping:number;freeShippingThreshold:number;returns:string;tone:string}};products:Product[];variants:Variant[];conversations:Conversation[];messages:Message[];carts:{id:string;conversation_id:string;items:Item[]}[];quotes:Quote[];orders:Order[];customers:{id:string;name:string;channel:Channel;created_at:string}[];channel_connections:{channel:Channel;state:string}[];notifications:{id:string;title:string;href:string}[];members:{id:string;email:string;role:string}[];audit_events:{id:string;event:string;created_at:string}[]};
+export const channelNames:Record<Channel,string>={whatsapp:'WhatsApp',instagram:'Instagram',apple:'Apple Messages',messenger:'Messenger'};
+export const gbp=(p:number)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);

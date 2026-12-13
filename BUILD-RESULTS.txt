@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> relay-local@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 95ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4s
+  Running TypeScript ...
+  Finished TypeScript in 1557ms ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/13) ...
+  Generating static pages using 8 workers (3/13) 
+  Generating static pages using 8 workers (6/13) 
+  Generating static pages using 8 workers (9/13) 
+✓ Generating static pages using 8 workers (13/13) in 513ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...slug]
+├ ƒ /api/v1/[...path]
+├ ƒ /app/[[...section]]
+├ ƒ /checkout/[token]
+├ ○ /demo
+├ ƒ /health
+├ ○ /icon.svg
+├ ○ /login
+├ ƒ /order-status/[token]
+├ ƒ /ready
+├ ○ /recovery
+├ ○ /reset
+├ ○ /robots.txt
+├ ○ /signup
+└ ○ /verify
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

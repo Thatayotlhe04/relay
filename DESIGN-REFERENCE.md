@@ -1,0 +1,11 @@
+# Sendblue design inspection — Gate A
+
+Inspected the rendered https://www.sendblue.com/ desktop website on 12 December 2026 at approximately 1348 × 926. Opened Product navigation and scrolled the homepage. This is reference research, not a Relay implementation or visual acceptance test. Mobile behaviour, exact fonts, licence files and measured animations remain unverified.
+
+Observed: a small announcement strip; broad rounded navigation container; compact dropdown labels; dark pill CTA in the header; bright blue filled CTA and outlined secondary CTA in the hero. The large centred sans-serif headline uses very tight spacing and a saturated blue speech-bubble treatment for its final word. White dominates; dark ink and blue provide contrast. A framed phone conversation makes messaging the main product illustration. The Product dropdown uses a white rounded panel with descriptive links and a blue/dark promotional surface. The page contains selectable use cases, animated illustrative messages, delivery labels and an API event panel. Pale neutral section backgrounds separate content. Shadows and borders are restrained.
+
+The current rendered hero does **not** establish an italic-serif headline, visible background grain or a fine grid. Those are original Relay directions from the specification, not observations to attribute to Sendblue. Some offscreen content uses reveal animation; capture settled states when testing Relay. Do not reproduce the observed large blank transition gaps.
+
+For approved Gate B: use original Relay wordmark and messaging symbol; bright neutral workspace, controlled blue emphasis, thin borders and natural shadows. Pair sans headings with selective licensed italic serif as specified. Compose real sandbox messaging, inbox and order surfaces together rather than copying the phone artwork. Keep interactive demos labelled simulated. Use original CSS/SVG texture and locally hosted fonts only after licence verification. Do not reuse Sendblue logos, screenshots, customer proof, illustrations, copy or source.
+
+Acceptance after implementation: inspect 375/390/430/768/1024/1440/1920 widths, dropdown keyboard/focus behaviour, a native-feeling mobile inbox, reduced motion, contrast, overflow and actual backend-driven checkout states. No such Relay tests or screenshots exist today.

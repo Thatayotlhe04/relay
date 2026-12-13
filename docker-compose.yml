@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${RELAY_DB_ADMIN_PASSWORD:?Set a random admin password}
+    volumes:
+      - relay_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d relay"]
+      interval: 5s
+      retries: 12
+  migrate:
+    build: .
+    command: ["node", "scripts/setup.mjs"]
+    environment:
+      ADMIN_DATABASE_URL: postgresql://postgres:${RELAY_DB_ADMIN_PASSWORD}@db:5432/relay
+      RELAY_APP_PASSWORD: ${RELAY_APP_PASSWORD:?Set a random app password}
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://relay_app:${RELAY_APP_PASSWORD}@db:5432/relay
+      SANDBOX_WEBHOOK_SECRET: ${SANDBOX_WEBHOOK_SECRET:?Set a random webhook secret}
+      FOUNDER_BUDGET_MODE: ZERO
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    build: .
+    command: ["node", "--import", "tsx", "scripts/worker.ts"]
+    environment:
+      DATABASE_URL: postgresql://relay_app:${RELAY_APP_PASSWORD}@db:5432/relay
+      SANDBOX_WEBHOOK_SECRET: ${SANDBOX_WEBHOOK_SECRET}
+      FOUNDER_BUDGET_MODE: ZERO
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  relay_pg:

@@ -1,0 +1,6 @@
+import pg from 'pg';
+import {readFileSync} from 'node:fs';
+if(!process.env.ADMIN_DATABASE_URL||!process.env.RELAY_APP_PASSWORD)throw Error('Set ADMIN_DATABASE_URL and RELAY_APP_PASSWORD. Use an isolated development database.');
+if(process.env.RELAY_APP_PASSWORD.length<32)throw Error('Use a random application password of at least 32 characters.');
+const client=new pg.Client({connectionString:process.env.ADMIN_DATABASE_URL});await client.connect();
+try{await client.query('BEGIN');if(!(await client.query("SELECT to_regclass('public.schema_migrations') AS t")).rows[0].t)await client.query(readFileSync('migrations/001_core.sql','utf8'));if(!(await client.query("SELECT 1 FROM pg_roles WHERE rolname='relay_app'")).rowCount)await client.query("CREATE ROLE relay_app LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD '"+process.env.RELAY_APP_PASSWORD.replaceAll("'","''")+"'");await client.query('GRANT USAGE ON SCHEMA public TO relay_app; GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO relay_app; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO relay_app');await client.query('COMMIT');console.log('Migration applied. Configure DATABASE_URL with relay_app, never the administrative role.');}catch(e){await client.query('ROLLBACK');throw e;}finally{await client.end();}

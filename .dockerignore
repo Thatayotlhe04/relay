@@ -1,0 +1,8 @@
+node_modules
+.next
+.local
+.local-test
+.git
+.env
+.env.local
+*.zip
