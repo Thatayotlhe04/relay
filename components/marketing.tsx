@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import {useState,useRef} from 'react';
-import {Menu,Heart,ShoppingBag,Phone,Signal,Wifi,BatteryFull,ChevronLeft,ChevronRight,Plus,Mic,Video,MessageCircle,Zap,ArrowUpRight,Check,MessagesSquare,ShieldCheck,Package,MousePointer2} from 'lucide-react';
+import {useState,useRef,useEffect} from 'react';
+import {RotateCcw,LayoutGrid,ChartNoAxesCombined,Settings,ChevronDown,Menu,Heart,ShoppingBag,Phone,Signal,Wifi,BatteryFull,ChevronLeft,ChevronRight,Plus,Mic,Video,MessageCircle,Zap,ArrowUpRight,Check,MessagesSquare,ShieldCheck,Package,MousePointer2} from 'lucide-react';
 import {channelNames,type Channel} from '@/lib/ui-types';
 export function MarketingNav(){return <><style>{`.marketing-nav{position:sticky!important;top:0;z-index:50;margin:0 auto!important;width:94%!important;max-width:1290px!important;border-radius:0 0 26px 26px!important;background:#fffffff2!important;backdrop-filter:blur(22px);height:72px!important;padding:0 30px!important;border-top:0!important}.marketing-nav .marketing-links{font-size:14px;color:#17172b;gap:28px}.marketing-nav .marketing-actions{font-size:14px}.marketing-actions .primary{background:#19192c!important;box-shadow:none!important}.marketing-links details{position:relative}.marketing-nav .dropdown{z-index:55;background:white}.relayMark{display:inline-block;width:31px;height:31px;background:url(/icon.svg) center/contain}.marketing-nav .logo,.marketing-footer .logo{font-size:25px;letter-spacing:-1.3px;font-weight:600;gap:7px}
 .r3{text-align:center;color:#17172b;overflow:hidden;--ocean:#0579eb}.r3 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}.r3 b,.r3 strong{font-weight:600}.r3 small{display:block;color:#626b7c;font-size:12px;font-weight:400}.intro{padding:clamp(52px,5vw,82px) 12px 0}.r3 h1,.r3 h2{font:500 clamp(42px,6.5vw,96px)/1.12 Inter;letter-spacing:-.077em;margin:0}.r3 h1 span{position:relative;display:inline-block;background:linear-gradient(165deg,#169cff,#006af4);color:white;padding:0 .29em .08em .22em;border-radius:.48em;letter-spacing:-.07em;margin-top:.065em}.r3 h1 span:after{content:'';position:absolute;bottom:0;right:-.11em;width:.38em;height:.36em;background:#056ff5;clip-path:path('M 0 0 Q 13 23 35 30 Q 7 30 0 21Z')}.r3 p{font-size:clamp(17px,1.55vw,23px);line-height:1.47;letter-spacing:-.032em;color:#464858;margin:26px auto 30px;max-width:31em}.pair,.channelRail,.tabs,.variants,.clock,.contactRow,.composer,.composer span,.basketLine,.total,.caption,.productName,.r3 .stock,.questions summary,.columns aside button{display:flex;align-items:center;justify-content:center;gap:12px}.pair a,.finish a,.r3 .orderFloat button,.r3 .action{display:inline-flex;align-items:center;justify-content:center;border-radius:32px;background:#0676df;color:white;padding:0 24px;height:51px;font-size:15px;font-weight:500;letter-spacing:-.02em;transition:transform .2s}.pair a:last-child{border:1px solid #0074e1;background:white;color:#0066bf}.r3 a:hover,.r3 button:hover{transform:translateY(-2px)}
@@ -16,8 +16,42 @@ export function MarketingNav(){return <><style>{`.marketing-nav{position:sticky!
 .spotlight{margin:72px auto 0;touch-action:pan-y}.reel,.arrows,.arrows button,.scene a{display:flex;align-items:center;justify-content:center}.reel{gap:clamp(20px,5vw,48px)}.scene{position:relative;flex:none;isolation:isolate;overflow:hidden;border-radius:32px;width:min(80vw,530px);height:min(139vw,540px);color:white;display:flex;justify-content:center;align-items:flex-end;padding:0 24px 40px;letter-spacing:-.035em;transition:filter .3s,opacity .3s}.scene[aria-hidden=true]{filter:blur(2px);opacity:.49;transform:scaleY(.93);cursor:pointer}.scene[aria-hidden=true] a{pointer-events:none}.scene .shot,.scene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;aspect-ratio:auto}.scene .shot{background-size:auto 200%}.scene:after{content:'';background:linear-gradient(#09142820,#1112206b 35%,#090c1dd9 86%);z-index:-1}.scene strong,.scene span{display:block}.scene strong{font-size:17px;margin:18px 0}.scene h3{font-size:clamp(29px,4vw,48px);line-height:1.05;margin:0 auto 18px;max-width:11em;font-weight:600;letter-spacing:-.055em}.scene a{background:white;color:#19192c;width:fit-content;margin:25px auto 0;padding:15px 25px;border-radius:30px;font-size:15px;font-weight:500;gap:7px}.arrows{margin-top:35px}.arrows button{min-height:44px;padding:0 5px}.arrows button:is(:first-child,:last-child){width:44px;border-radius:50%;border:1px solid #dcdce3;background:white;margin:0 20px}.arrows i{width:8px;height:8px;background:#c6c7ce;border-radius:10px}.arrows [aria-current=true] i{width:24px;background:#19192c}.marketing-footer{max-width:none!important;padding:48px max(20px,calc((100% - 1140px)/2))}.footer-top nav a:not(.logo),.footer-top strong,.footer-top p,.footer-bottom{font-size:14px;color:#38394e}.footer-top nav div{gap:20px}.footer-top strong{font-size:13px;font-weight:500}.footer-top .badge{display:none}
 @media(max-width:980px){.marketing-nav{height:57px!important;width:calc(100% - 24px)!important;border-radius:0 0 30px 30px!important;gap:8px!important;padding:0 12px 0 28px!important}.marketing-nav .logo,.marketing-footer .logo{font-size:20px;letter-spacing:-.8px;gap:5px}.relayMark{width:25px;height:25px}.mobileStart{display:grid;place-items:center;background:#19192b;color:white;border-radius:24px;font-size:13px;font-weight:500;letter-spacing:-.03em;width:100px;height:44px;margin-left:auto}.marketing-nav .mobile-marketing-menu{margin-left:0}.mobile-marketing-menu summary{width:48px;height:44px;display:grid;place-items:center;border:1px solid #e7e7eb;border-radius:25px}.featureList{grid-template-columns:1fr;max-width:540px;gap:12px}.featureList p{max-width:none}.examples h2{font-size:clamp(29px,7.7vw,44px);letter-spacing:-.06em}.scene .shot{background-size:auto 200%}.scene{max-width:480px}.featureList p{font-size:15.5px;letter-spacing:-.027em}.featureList h3{font-size:22px}.featureList .texts>span{letter-spacing:-.025em}.footer-top{display:block}.footer-top nav{margin-top:50px;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:46px}.footer-top nav div{gap:22px}.footer-top nav div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.footer-top nav div:last-child strong{grid-column:1/-1}.footer-bottom{font-size:13px;line-height:1.6}.inside{background:white}}
 @media(max-width:370px){.marketing-nav{padding-left:14px!important}.featureList{padding:0 12px}.texts>span{font-size:13px}}
-.deviceStage{container-type:inline-size;width:min(95%,960px);margin:28px auto 0}.rig{display:flex;align-items:flex-end;justify-content:space-between;width:1000px;zoom:tan(atan2(100cqw,1000px));text-align:left}.rig .miniPhone{width:239px;height:490px;margin:0;order:0;border-radius:39px;padding:6px;flex:none}.miniPhone .glassScreen{border-radius:32px;height:100%;display:flex;flex-direction:column}.miniPhone .clock{position:relative;padding:9px 18px 7px 23px;justify-content:space-between;font-size:12px;height:36px}.miniPhone .clock i{position:absolute;left:50%;transform:translateX(-50%);width:68px;height:20px}.clock svg{width:54px}.miniPhone .contactRow{font-size:12px;padding:6px;gap:6px}.miniPhone .contactRow .shot{width:29px}.miniPhone svg:not(.clock svg){width:17px;height:17px}.miniPhone .chat{font-size:12px;min-height:0;flex:1;padding:7px 9px}.miniPhone .chat>div{padding:6px 9px;margin:5px 0;max-width:90%}.miniPhone .chat article{width:130px;font-size:11px;margin:4px 0 4px auto;padding-bottom:5px}.miniPhone .chat article .shot{aspect-ratio:auto;width:100px;height:100px;margin:0 auto 4px;border-radius:10px}.miniPhone .chat article small,.miniPhone small{font-size:10px}.miniPhone .composer{padding:3px 10px;font-size:12px;gap:5px}.miniPhone .composer span{padding:4px 9px}.miniPhone .glassScreen:after{flex:none;margin:3px auto 6px}
-.macbook{width:742px;flex:none;filter:drop-shadow(0 15px 12px #0b2a4722)}.bezel{width:664px;margin:auto;background:#101013;padding:12px 11px 17px;border:2px solid #92969d;border-radius:22px 22px 4px 4px;position:relative}.bezel:before{content:'';position:absolute;width:92px;height:14px;left:50%;transform:translateX(-50%);background:#101013;border-radius:0 0 6px 6px}.macScreen{border-radius:10px;background:white;overflow:hidden}.macTitle{height:42px;display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0;background:#f6f7fb;color:#49566c;font-size:12px;border-bottom:1px solid #e4e6ed}.macTitle i{width:10px;height:10px;background:#fa6259;box-shadow:16px 0 #ffc134,32px 0 #32c84f;border-radius:50%;margin-right:45px}.macTitle span{margin-left:auto}.macBody{display:grid;grid-template-columns:136px 1fr 166px;height:348px;font-size:13px;letter-spacing:-.025em}.macSide,.macDetail{padding:20px 12px;background:#fafbfd}.macSide strong{font-size:21px;margin:0 7px 23px;display:block;letter-spacing:-1px}.macSide b,.macSide span,.macThread header,.macThread footer{display:flex;align-items:center;gap:8px;padding:10px}.macBody svg{width:16px;height:16px}.macSide b{border-radius:8px;background:#e6f1ff;color:#0073dc}.macThread{display:flex;flex-direction:column;padding:0 14px;border-inline:1px solid #e9edf4}.macThread header{font-weight:600;border-bottom:1px solid #eef0f3}.macThread header .shot{width:29px}.macThread div{margin:auto 0}.macThread div span{display:block;margin:10px 0;width:fit-content;max-width:90%;line-height:1.35;background:#eef1f6;padding:9px 12px;border-radius:15px;animation:arrive .24s both}.macThread div span:nth-child(even){margin-left:auto;color:white;background:#067bfa}.macThread footer{justify-content:space-between;border:1px solid #dce2ea;border-radius:14px;color:#667182;margin-bottom:15px}.macDetail .shot{width:100%;margin:18px 0 12px}.macDetail small{margin:6px 0}.macDetail hr{border:0;border-top:1px solid #e1e6ee;margin:18px 0}.base{height:18px;border-radius:2px 2px 48px 48px;background:linear-gradient(#d5d8de,#a5a9b0 55%,#74767a 85%,#34363a);border-bottom:3px solid #43444a}.base:before{content:'';display:block;margin:auto;width:108px;height:7px;border-radius:0 0 8px 8px;background:#858890}
+.deviceStage{container-type:inline-size;width:min(94%,1170px);margin:28px auto 0;position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(176deg,#90c3ec,#d6e4f3 50%,#b3c5b1 60%,#b8a676 75%,#d5b579)}
+.deviceStage:before{content:'';position:absolute;inset:44% -8% -10%;background:repeating-linear-gradient(0deg,#fff2 0 2px,transparent 3px 6px,#39391222 7px 9px),linear-gradient(105deg,#526421 10%,#a6ae53 39%,#d2ac61);clip-path:polygon(0 4%,32% 40%,70% 15%,100% 38%,100% 100%,0 100%);filter:blur(1px);mask-image:linear-gradient(transparent,#000 49%)}
+.panorama{width:1200px;height:515px;zoom:tan(atan2(100cqw,1200px));position:relative;text-align:left;color:#181a22;letter-spacing:-.025em;font:12px/1.35 Inter,sans-serif}
+.merchantWindow,.handset{position:absolute;background:white;box-shadow:0 14px 42px #12244635,0 1px 6px #21305312;border:1px solid #e9eaf0;overflow:hidden}
+.merchantWindow{display:grid;grid-template-columns:150px 1fr;left:63px;top:55px;width:860px;border-radius:10px;min-height:540px}
+.railSide{padding:14px 9px;border-right:1px solid #eee;font-size:11px;color:#585d6b}
+.railSide>*,.deskTop,.feed>div,.dashTitle,.legend,.statusLine,.attachment{display:flex;align-items:center;gap:8px}
+.railSide>*{padding:9px 6px;border-radius:6px}.railSide strong{color:#15161c;margin-bottom:15px}.railSide em{font:inherit;color:#818795;margin-top:10px}.railSide b,.railSide [data-on=true]{background:#f2f6fc;color:#1266c4}.railSide svg{width:15px;height:15px}.railSide .appicon{width:16px;height:16px;border-radius:5px}.railSide .appicon svg{width:12px;height:12px}
+.deskTop{height:42px;border-bottom:1px solid #eee;padding:0 20px;font-size:10px}.deskTop span{margin-right:auto}.deskTop b{background:#17172b;color:white;border-radius:5px;padding:5px 9px;margin-right:8px}
+.dashBody{padding:21px}.dashTitle{padding-right:72px;font-size:21px;justify-content:space-between;font-weight:500}.numbers,.deskGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.numbers>div,.deskGrid>div{border:1px solid #e7eaf0;border-radius:8px;padding:13px;box-shadow:0 2px 6px #18294404}
+.numbers>div{color:#6a7182;font-size:11px}.numbers strong{display:block;font-size:20px;font-weight:500;color:#101424;margin:6px 0}.numbers svg{display:block;width:64px;margin-left:auto}
+.deskGrid{grid-template-columns:1.8fr 1fr}.legend{margin:10px 0 18px;font-size:9px;color:#62697a}.legend i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:2px}
+.bars{height:154px;background:repeating-linear-gradient(to top,#edf0f5 0 1px,transparent 1px 25%);display:flex;justify-content:space-around;margin-bottom:24px}
+.bars>div{width:8%;position:relative;display:flex;flex-direction:column-reverse;transform-origin:bottom}.bars i{border-top:1px solid white;border-radius:2px;transition:opacity .25s}.bars span{position:absolute;top:105%;left:50%;transform:translateX(-50%);font-size:10px;color:#777}
+.feed>div{border-top:1px solid #edf0f5;margin-top:14px;padding-top:14px;font-size:11px}.feed .shot{width:32px;border-radius:8px}.feed>div:first-of-type .shot{border-radius:50%}.feed small{font-size:10px;margin-top:3px}
+.handset{top:127px;right:62px;width:296px;border-radius:49px 49px 0 0;height:490px;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif}
+.statusLine{justify-content:space-between;padding:16px 27px 6px 36px;font-weight:600;font-size:14px;color:#060709}
+.phoneProfile{text-align:center;position:relative;padding-bottom:9px}.phoneProfile .shot{width:44px;border-radius:50%;margin:0 auto 4px}.phoneProfile svg{position:absolute;left:14px;top:12px;width:30px;height:30px;background:#fff;padding:4px;border-radius:50%;box-shadow:0 2px 14px #17294817}
+.threadPane{height:271px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 7%)}.transcript{padding:10px 13px 5px;font-size:13px;line-height:1.3}
+.transcript>div{width:fit-content;max-width:86%;border-radius:17px 17px 17px 5px;background:#eaeaf0;padding:7px 11px;margin-bottom:6px}
+.transcript .answer,.transcript .collect{margin-left:auto;background:#067efa;color:white;border-radius:17px 17px 5px}
+.transcript .attachment{margin-left:auto;padding:5px 10px 5px 5px;background:#f5f6f8;border-radius:14px}.attachment .shot{width:53px;border-radius:10px}.attachment small{font-size:11px;margin-top:4px}
+.h1 .threadPane{background:#f5efe6}.h1 .transcript>div{background:white;border-radius:9px}.h1 .transcript :is(.answer,.collect){background:#d6fac7;color:#132410}.h2 .transcript :is(.answer,.collect){background:linear-gradient(140deg,#9641dd,#6247e9)}.h3 .transcript :is(.answer,.collect){background:#1660ef}
+.r3 .replay{position:absolute;bottom:12px;left:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffffeb;box-shadow:0 2px 12px #12244922}
+@media(max-width:700px){.panorama{width:690px;zoom:tan(atan2(100cqw,690px));height:478px}.merchantWindow{left:24px;top:38px;width:510px;display:block}.railSide,.feed,.numbers>div:nth-child(n+3),.deskTop{display:none}.dashBody{padding:24px 100px 20px 20px}.numbers{grid-template-columns:1fr 1fr}.numbers>div,.legend,.bars span{font-size:15px}.numbers strong,.dashTitle{font-size:26px}.deskGrid{display:block;font-size:17px}.bars{height:115px}.legend{display:grid;grid-template-columns:1fr 1fr;font-size:14px}.handset{top:85px;right:19px;width:273px;border-radius:44px 44px 0 0}.transcript{font-size:14px;padding:10px}.attachment .shot{width:46px}.attachment small{font-size:10px}.dashBody{padding-right:117px}.numbers>div{padding:10px}.deviceStage{border-radius:18px}.dashTitle{padding:0}.r3 .replay{left:auto;bottom:auto;top:0;right:0;background:transparent;box-shadow:none}.r3 .replay svg{margin:0 0 10px 10px}.handset{top:76px}.transcript{font-size:13px}}
+@keyframes liftMessage{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes growColumn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes scrollThread{from{transform:none}to{transform:translateY(min(0px,274px - 100%))}}
+@media(prefers-reduced-motion:no-preference){
+.deviceStage .beat,.deviceStage .bars>div{animation:liftMessage .34s cubic-bezier(.2,.8,.25,1) both paused}.deviceStage .bars>div{animation-name:growColumn;animation-duration:.65s}
+.deviceStage .answer{animation-delay:.85s}.deviceStage .offer{animation-delay:1.4s}.deviceStage .pickup{animation-delay:2.6s}.deviceStage .collect{animation-delay:3.6s}.deviceStage .transcript{animation:scrollThread .4s 3.42s ease-out both paused}
+.playing .beat,.playing .bars>div,.playing .transcript{animation-play-state:running}
+
+@keyframes fadeQuestion{to{opacity:0}}
+.playing .handset{animation:liftMessage .48s ease-out both}}
+@media(prefers-reduced-motion:reduce){.transcript{transform:translateY(min(0px,274px - 100%))}.r3 .replay{display:none}}
 .purchaseStrip{display:flex;max-width:620px;align-items:center;justify-content:space-between;margin:30px auto 15px;padding:14px 20px;gap:12px;background:white;box-shadow:0 6px 24px #20385c0d;border-radius:22px;border:1px solid #e7edf5;text-align:left}.purchaseStrip small{margin-top:5px}.r3 .purchaseStrip .action{height:44px;font-size:14px;padding:0 16px}.r3 button,.r3 a{transition:transform .2s,background-color .2s}.r3 .scene[aria-hidden=false]{animation:arrive .32s both}.scene[aria-hidden=true]{filter:none}.r3 .scene{transition:opacity .3s}.show{padding-top:26px}.intro{padding-top:46px}
 @media(max-width:700px){.purchaseStrip{width:91%;flex-wrap:wrap;justify-content:center;text-align:center;font-size:13px;margin-top:22px;padding:14px 10px}.purchaseStrip .action{width:100%}.purchaseStrip .variants{gap:7px}.purchaseStrip .variants .shot{width:34px}.deviceStage{margin-top:20px}.intro{padding-top:32px}.r3 .show{padding-top:20px}.r3 .channelRail button{padding:6px}.r3 .intro p{margin:16px auto 22px}.r3 .show>small{font-size:11px}.r3 .channelRail{gap:2px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}.r3 .readChat{display:inline-flex;align-items:center;gap:3px;color:#0765bf;min-height:44px;font-weight:500}.reader{width:min(94%,400px);padding:22px;border:0;border-radius:24px;color:#17172b;text-align:left}.reader::backdrop{background:#12182980}.reader button{float:right;color:#056ace;min-height:40px}.reader .outgoing{margin-bottom:18px}.reader .basketLine{clear:none}.reader[open]{animation:arrive .2s both}
@@ -32,6 +66,57 @@ const stories=[
  ['Hi! Is the tan bag still available?', 'It is! Here’s the last one.','Tan · One size','Can I collect it today?', 'Absolutely. See you at 3!'],
  ['Any more of those speckled mugs?', 'Just unpacked a fresh batch ☕','Oat · 350 ml','Could I grab one at 3?', 'Yes, I’ll have it wrapped for you.']
 ];
+function ShopPreview({i,p,step}:{i:number;p:number;step:number}){
+ const stage=useRef<HTMLDivElement>(null);
+ const [run,replay]=useState(0);
+ const [ask,answer,size,question,reply]=stories[p];
+ const money='£'+prices[p]+'.00';
+ useEffect(()=>{
+  const el=stage.current!;
+  if(!('IntersectionObserver' in window)){el.classList.add('playing');return}
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){el.classList.add('playing');observer.disconnect()}
+  },{threshold:.22});
+  observer.observe(el);
+  return ()=>observer.disconnect();
+ },[]);
+ return <div className="deviceStage" ref={stage}>
+ <div className="panorama" aria-hidden="true" key={run}>
+ <div className="merchantWindow">
+ <div className="railSide"><strong>F&F　 Form & Field</strong>
+ <b><LayoutGrid/> Overview</b><span><MessagesSquare/> Inbox</span><span><ShoppingBag/> Orders</span><span><Package/> Products</span>
+ <em>Channels</em>{apps.map((name,j)=><span key={name} data-on={i===j}><Icon i={j}/>{name}</span>)}
+ <span><ChartNoAxesCombined/> Analytics</span><span><Settings/> Settings</span></div>
+ <div className="board">
+ <div className="deskTop"><span>Overview</span><b>Shop preview</b> {apps[i]} <ChevronDown size={12}/></div>
+ <div className="dashBody">
+ <div className="dashTitle">Overview <small>Last 7 days　⌄</small></div>
+ <div className="numbers">{['Total sales','Orders','Conversations','Conversion'].map((name,j)=><div key={name}>{name}
+ <strong>{['£'+(2840+(step===2?prices[p]:0)).toLocaleString('en-GB'),48+Number(step===2),320,step===2?'15.3%':'15%'][j]}</strong>
+ <svg viewBox="0 0 80 25" fill="none" stroke="#16a271" strokeWidth="1.5"><path d={['M0 21 10 14 21 16 32 7 42 13 52 10 60 14 77 2','M0 20 10 18 20 11 30 14 40 3 56 16 68 13 77 7','M0 22 16 15 22 18 36 9 51 12 66 4 78 9','M0 21 20 9 35 16 55 6 78 3'][j]}/></svg></div>)}</div>
+ <div className="deskGrid"><div className="plot"><b>Conversations by channel</b>
+ <div className="legend">{apps.map((a,j)=><span key={a}><i style={{background:tones[j]}}/>{a}</span>)}</div>
+ <div className="bars">{[[14,10,8,4],[19,13,7,5],[18,9,8,6],[25,10,6,5],[29,14,9,6],[24,10,8,5],[23,11,8,6]].map((day,d)=><div key={d} style={{animationDelay:d*65+'ms'}}>{day.map((n,j)=><i key={j} style={{height:n/64*100+'%',background:tones[j],opacity:i===j?1:.74}}/>)}<span>{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d]}</span></div>)}</div></div>
+ <div className="feed"><b>Recent activity</b><div><Pic n={3}/><div>Maya Bennett<small>{apps[i]}</small></div></div>
+ <div className="beat offer"><Pic n={p}/><div>{items[p]}<small>{size}</small></div></div>
+ <div className="beat collect"><Check size={16}/>{step===2?'Order confirmed':step===1?'Awaiting payment':'Collection at 15:00'}</div></div></div>
+ </div></div></div>
+ <div className={'handset h'+i}>
+ <div className="statusLine">9:41<svg viewBox="0 0 72 14" width="69" fill="currentColor">
+ {[4,7,10,13].map((h,j)=><rect key={h} width="3.4" height={h} rx="1" x={j*5} y={13.5-h}/>)}
+ <path d="M24 4Q33 -3.5 42 4L40 6Q33 .5 26 6ZM27 7Q33 2 39 7L37 9Q33 6 29 9ZM30 10Q33 7.7 36 10L33 13.5Z"/>
+ <rect x="47.5" y="1.5" width="21" height="11" rx="3" fill="none" stroke="#888"/><rect x="49" y="3" width="18" height="8" rx="1.7"/><path d="M70 5q3 2 0 4Z"/></svg></div>
+ <div className="phoneProfile"><ChevronLeft/><Pic n={3}/><b>Maya Bennett ›</b></div>
+ <div className="threadPane"><div className="transcript">
+ <div>{['Is this jacket in stock in M?',ask,'Any speckled mugs left?'][p]}</div><div className="beat answer">{answer}</div>
+ <div className="beat offer attachment"><Pic n={p}/><span><b>{items[p]}</b><small>{size} · {money}</small></span></div>
+ <div className="beat pickup">{question}</div><div className="beat collect">{step===2?'Confirmed! See you at 3.':step===1?'Free collection at 3 · '+money:['Sure, see you at 3!',reply,'Yes, I’ll wrap it for you.'][p]}</div>
+ </div></div></div>
+ </div>
+ <button className="replay" aria-label="Replay conversation" onClick={()=>replay(run+1)}><RotateCcw size={16}/></button>
+ </div>
+}
+const tones=['#287df7','#35bf96','#a286ed','#85caff'];
 export function Home(){
  const reading=useRef<HTMLDialogElement>(null);
  const [i,channel]=useState(0),[p,pick]=useState(0),[step,advance]=useState(0),[tab,select]=useState(0);
@@ -45,21 +130,7 @@ export function Home(){
  </div>
  <section className="show" aria-label="Simulated conversation">
  <div className="channelRail">{apps.map((a,j)=><button key={a} aria-pressed={i===j} onClick={()=>{channel(j);advance(0)}}><Icon i={j}/>{a}</button>)}</div>
- <div className="deviceStage"><div className="rig" aria-label="Customer phone and merchant Mac preview">
-<div className={'phoneBox miniPhone mode'+i}><div className="glassScreen">
-<div className="clock">9:41<i/><svg viewBox="0 0 70 14" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.5" y="6" width="3" height="7" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.5" y="1" width="3" height="12" rx="1"/><path d="M20 4Q28 -2 36 4L34 6Q28 1 22 6ZM23 7Q28 3 33 7L31 9Q28 7 25 9ZM26 10Q28 8 30 10L28 13Z"/><rect x="40" y="1" width="26" height="12" rx="4"/><path d="M67 5q4 2 0 4Z"/><text x="53" y="10.4" fontSize="10" textAnchor="middle" fill="white" fontWeight="700">96</text></svg></div>
-<div className="contactRow"><ChevronLeft/><Pic n={3}/><div>Maya Bennett<small>{apps[i]}</small></div><Video/></div>
-<div className="chat" key={i+'-'+p}><time>Today 9:41 AM</time><div>{ask}</div><div>{answer}</div><article><Pic n={p}/><strong>{items[p]}</strong><small>{size} · {money}</small></article><div>{question}</div><div>{reply}</div><small className={step===2?'paid':''}>{step===2?'Paid ✓':'Delivered'}</small></div>
-<div className="composer"><Plus/><span>{['iMessage','Message','Message…','Aa'][i]}<Mic/></span></div>
-</div></div>
-<div className="macbook"><div className="bezel"><div className="macScreen">
-<div className="macTitle"><i/>FORM & FIELD <span>Relay</span></div>
-<div className="macBody"><div className="macSide"><strong>Relay</strong><b><MessagesSquare/> Inbox</b><span><ShoppingBag/> Orders</span><span><Package/> Products</span></div>
-<div className="macThread"><header><Pic n={3}/> Maya Bennett</header><div key={p+'-'+i}><span>{ask}</span><span>{answer}</span><span>{question}</span><span>{reply}</span></div><footer>Message Maya… <ArrowUpRight/></footer></div>
-<div className="macDetail"><strong>{['Basket','Checkout','Paid ✓'][step]}</strong><Pic n={p}/>{items[p]}<small>{size}</small><hr/>Total　 {money}</div></div>
-</div></div><div className="base"/></div>
-</div></div>
-<div className="purchaseStrip"><div className="variants">{items.map((item,j)=><button key={item} aria-label={item} aria-pressed={p===j} onClick={()=>{pick(j);advance(0)}}><Pic n={j}/></button>)}</div>
+ <ShopPreview key={i+"-"+p} i={i} p={p} step={step}/><div className="purchaseStrip"><div className="variants">{items.map((item,j)=><button key={item} aria-label={item} aria-pressed={p===j} onClick={()=>{pick(j);advance(0)}}><Pic n={j}/></button>)}</div>
 <div aria-live="polite"><b>{step===2?'Order confirmed':items[p]} · {money}</b><small>{step===1?size+' · ':''}Free collection at 15:00</small></div>
 <button className="action" onClick={()=>advance((step+1)%3)}>{['Review order','Simulate payment','Start again'][step]} <ChevronRight size={15}/></button></div><button className="readChat" onClick={()=>reading.current?.showModal()}>Read conversation <ChevronRight size={15}/></button><dialog className="reader" ref={reading}><button autoFocus onClick={()=>reading.current?.close()}>Done</button><div className="basketLine"><Pic n={3}/>Maya Bennett</div><div className="incoming">{ask}</div><div className="outgoing">{answer}</div><div className="basketLine"><Pic n={p}/>{items[p]} · {money}</div><div className="incoming">{question}</div><div className="outgoing">{reply}</div></dialog><small>Interactive example · All messages and payments are simulated</small>
  </section>
@@ -97,4 +168,5 @@ function Features(){
  <Pic n={j}/><div>Shop example<strong>FORM &amp; FIELD</strong><h3>{['The last jacket in her size.','A bag for Saturday.','A gift, ready by three.'][j]}</h3><span>{['Fashion boutique','Accessories','Homeware'][j]}</span><Link tabIndex={offset===0?0:-1} href={['/solutions/fashion','/solutions/lifestyle','/solutions/gifts'][j]}>Explore the shop <ChevronRight size={16}/></Link></div></article>})}</div>
  <div className="arrows"><button aria-label="Previous shop" onClick={()=>move(-1)}><ChevronLeft/></button>{items.map((item,j)=><button key={item} aria-current={slide===j} aria-label={'Show '+item} onClick={()=>setSlide(j)}><i/></button>)}<button aria-label="Next shop" onClick={()=>move(1)}><ChevronRight/></button></div></div></section>
 }
+
 
