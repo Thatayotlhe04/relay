@@ -1,3 +1,4 @@
+import trust from './supabase-ca.json';
 import pg from 'pg';
 import { runtime, assertLocalMode } from './config';
 const globalDb = globalThis as unknown as { relayPool?: pg.Pool };
@@ -6,7 +7,7 @@ export function pool() {
   if (!globalDb.relayPool) {
     const { databaseUrl } = runtime();
     if (!databaseUrl) throw new Error('Database unavailable. Run npm run dev or configure DATABASE_URL.');
-    globalDb.relayPool = new pg.Pool({ connectionString: databaseUrl, max: 12, idleTimeoutMillis: 10000 });
+    globalDb.relayPool = new pg.Pool({ ...(process.env.VERCEL ? {connectionString:databaseUrl.split('?')[0],ssl:{ca:trust.ca,rejectUnauthorized:true}} : {connectionString:databaseUrl}), connectionTimeoutMillis: 8000, max: process.env.VERCEL ? 2 : 12, idleTimeoutMillis: 10000 });
   }
   return globalDb.relayPool;
 }

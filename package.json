@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:external": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "node scripts/trust.mjs && next build",
     "start": "next start --hostname 0.0.0.0",
     "db:setup": "node scripts/setup.mjs",
     "typecheck": "tsc --noEmit",
